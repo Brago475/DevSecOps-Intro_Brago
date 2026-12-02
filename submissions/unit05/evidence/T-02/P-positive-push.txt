@@ -1,0 +1,7 @@
+remote: 
+remote: Create a pull request for 'feature/docs' on GitHub by visiting:        
+remote:      https://github.com/Brago475/cps5981-lab5-rulesets/pull/new/feature/docs        
+remote: 
+To github.com:Brago475/cps5981-lab5-rulesets.git
+ * [new branch]      feature/docs -> feature/docs
+branch 'feature/docs' set up to track 'origin/feature/docs'.

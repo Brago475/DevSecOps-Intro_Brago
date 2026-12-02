@@ -1,0 +1,30 @@
+Juice Shop threat-model.json (repo root, commit bbcf269), Threat Dragon v1 format
+== elements and boundaries
+Frontend
+Server
+tm.Actor	Accounting (Browser)
+tm.Actor	Admin (Browser)
+tm.Actor	B2B Customer (Browser)
+tm.Actor	B2C Customer (Browser)
+tm.Actor	Google
+tm.Boundary	
+tm.Flow	
+tm.Flow	all other data
+tm.Flow	API Requests
+tm.Flow	API Responses
+tm.Flow	Configuration
+tm.Flow	Invoices
+tm.Flow	Logging
+tm.Flow	OAuth2
+tm.Flow	Orders
+tm.Flow	Product Inventory
+tm.Flow	Reviews
+tm.Flow	User Management
+tm.Process	Angular
+tm.Process	Application
+tm.Process	B2B API
+tm.Store	Local File System
+tm.Store	MarsDB NoSQL DB
+tm.Store	SQLite Database
+== threats
+0

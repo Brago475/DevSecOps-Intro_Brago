@@ -1,0 +1,15 @@
+200	/ftp
+200	/metrics
+301	/api-docs
+200	/rest/admin/application-version
+200	/rest/admin/application-configuration
+200	/api/Quantitys
+200	/api/Recycles
+200	/rest/memories
+500	/rest/order-history
+200	/rest/languages
+200	/rest/track-order/1
+200	/rest/products/1/reviews
+200	/rest/web3/nftUnlocked
+400	/socket.io/
+500	/redirect
