@@ -1,6 +1,6 @@
 # Attack Surface: Juice Shop (Unit 05)
 
-Owner: Brago475
+Owner: James Mardi
 Target: OWASP Juice Shop, commit bbcf269, run on the lab server at 127.0.0.1:3000
 Date: 2026-12-01
 

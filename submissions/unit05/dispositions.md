@@ -1,6 +1,6 @@
 # Dispositions (Unit 05)
 
-Owner: Brago475
+Owner: James Mardi
 Date: 2026-12-01
 Review: `peer-review-received.md` (solo variant, approved by the instructor, Dr. Melie)
 
@@ -26,14 +26,14 @@ Dispositions:
 
 | RR | Risk | Source | Owner | Review |
 |----|------|--------|-------|--------|
-| RR-01 | Routes missed during the move to central entitlement stay open | ADR-011 | Brago475 | 2026-12-15 |
-| RR-02 | Pipeline identity and digest deploy are untested (I-2, I-4) | ADR-014, R-04 | Brago475 | 2026-12-15 |
-| RR-03 | One person can merge their own PR, and signed commits are not required | ADR-015, R-05 | Brago475 | 2026-12-15 |
-| RR-04 | /api-docs and /socket.io are public and not reviewed in depth | ADR-018 | Brago475 | 2026-12-15 |
-| RR-05 | Key Vault reads are not proven logged (I-6) | R-07 | Brago475 | 2026-12-15 |
-| RR-06 | Payment webhook signature is not verified (I-7) | R-07 | Brago475 | 2026-12-15 |
-| RR-07 | No WAF decision (Threagile missing-waf) | R-08 | Brago475 | 2026-12-15 |
-| RR-08 | 15 routes that return 500 or 400 with no token are not reviewed | R-09 | Brago475 | 2026-12-15 |
+| RR-01 | Routes missed during the move to central entitlement stay open | ADR-011 | James Mardi | 2026-12-15 |
+| RR-02 | Pipeline identity and digest deploy are untested (I-2, I-4) | ADR-014, R-04 | James Mardi | 2026-12-15 |
+| RR-03 | One person can merge their own PR, and signed commits are not required | ADR-015, R-05 | James Mardi | 2026-12-15 |
+| RR-04 | /api-docs and /socket.io are public and not reviewed in depth | ADR-018 | James Mardi | 2026-12-15 |
+| RR-05 | Key Vault reads are not proven logged (I-6) | R-07 | James Mardi | 2026-12-15 |
+| RR-06 | Payment webhook signature is not verified (I-7) | R-07 | James Mardi | 2026-12-15 |
+| RR-07 | No WAF decision (Threagile missing-waf) | R-08 | James Mardi | 2026-12-15 |
+| RR-08 | 15 routes that return 500 or 400 with no token are not reviewed | R-09 | James Mardi | 2026-12-15 |
 
 ## Approval
 

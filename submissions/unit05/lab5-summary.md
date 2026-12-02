@@ -1,6 +1,6 @@
 # Lab 5 Summary: Architecture Assurance Review
 
-Owner: Brago475
+Owner: James Mardi
 Branch: feature/lab5
 Date: 2026-12-01
 

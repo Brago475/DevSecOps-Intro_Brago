@@ -1,8 +1,8 @@
 # Review Received (Unit 05)
 
 - Variant: solo. The solo variant was approved by the instructor, Dr. Melie.
-- Reviewer: Brago475 (self-review)
-- Author: Brago475
+- Reviewer: James Mardi (self-review)
+- Author: James Mardi
 - Date: 2026-12-01
 - Method: each artifact was reviewed against the Lab 5 checklist after it was committed, by re-reading it and re-checking every claim against the evidence files and the Juice Shop source (server.ts, commit bbcf269).
 

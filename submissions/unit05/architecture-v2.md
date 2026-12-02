@@ -1,6 +1,6 @@
 # Architecture v2: CPS5981 Reference System (Unit 05)
 
-Owner: Brago475
+Owner: James Mardi
 Diagram: `architecture-v2.png`
 Model: `threat-model.json` (Threat Dragon 2.6.2)
 Date: 2026-12-01

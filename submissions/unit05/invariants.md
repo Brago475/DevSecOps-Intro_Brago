@@ -1,6 +1,6 @@
 # Security Invariants (Unit 05)
 
-Owner: Brago475
+Owner: James Mardi
 Next review: 2026-12-15
 
 An invariant is a rule that must always be true. Each one lists the mechanism that enforces it, what the system does when that mechanism is unavailable, and a negative test that tries to break it.

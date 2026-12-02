@@ -2,7 +2,7 @@
 
 - Status: Accepted, not implemented
 - Date: 2026-12-01
-- Owner: Brago475
+- Owner: James Mardi
 - Review date: 2026-12-15
 - Threats: T-10, T-13, T-14
 - Invariant: I-5
@@ -41,4 +41,4 @@ Reduce the surface instead of defending each route:
 
 ## Residual risk
 
-RR-04: /api-docs (301) and /socket.io (400) are still public and were not reviewed in depth. Owner Brago475, review 2026-12-15.
+RR-04: /api-docs (301) and /socket.io (400) are still public and were not reviewed in depth. Owner James Mardi, review 2026-12-15.

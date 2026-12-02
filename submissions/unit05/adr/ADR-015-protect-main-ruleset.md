@@ -2,7 +2,7 @@
 
 - Status: Accepted, validated
 - Date: 2026-12-01
-- Owner: Brago475
+- Owner: James Mardi
 - Review date: 2026-12-15
 - Threats: T-02, T-17
 - Invariant: I-3
@@ -41,4 +41,4 @@ Ruleset export: `T-02-effective-rules.json`, `T-02-rulesets.json`. All files are
 
 ## Residual risk
 
-RR-03: with 0 required approvals, one person can open and merge their own PR, and signed commits are not required (T-17). Add a reviewer and a signed commit rule when a second maintainer joins. Owner Brago475, review 2026-12-15.
+RR-03: with 0 required approvals, one person can open and merge their own PR, and signed commits are not required (T-17). Add a reviewer and a signed commit rule when a second maintainer joins. Owner James Mardi, review 2026-12-15.

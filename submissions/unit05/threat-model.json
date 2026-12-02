@@ -4,7 +4,7 @@
   "released_at": "",
   "summary": {
     "title": "CPS5981 Reference System",
-    "owner": "Brago475",
+    "owner": "James Mardi",
     "description": "Reference system for CPS 5981 Unit 05: a web app in GitHub, built by GitHub Actions, pushed to a container registry, run on Azure App Service, with Key Vault, Azure SQL and an external payment API. OWASP Juice Shop stands in for the application code.\n\nAssumptions (each becomes a threat if false):\nA1. GitHub-hosted runners are ephemeral and keep no credentials between jobs (T-03).\nA2. The payment API signs every webhook it sends (T-11).\nA3. Only the pipeline identity can push images to the registry (T-07).\nA4. App Service pulls images by digest, not by tag (T-04).\nA5. No route is registered outside the central authorization middleware (T-01).\nA6. Key Vault diagnostic logs are enabled and kept (T-05).",
     "id": 0
   },

@@ -2,7 +2,7 @@
 
 - Status: Accepted, not tested
 - Date: 2026-12-01
-- Owner: Brago475
+- Owner: James Mardi
 - Review date: 2026-12-15
 - Threats: T-03, T-04, T-07
 - Invariants: I-2, I-4
@@ -32,4 +32,4 @@ The GitHub Actions workflow builds an image, pushes it to the container registry
 
 ## Residual risk
 
-RR-02: the OIDC binding and role scope are designed but untested, so I-2 and I-4 have no evidence. Owner Brago475, review 2026-12-15.
+RR-02: the OIDC binding and role scope are designed but untested, so I-2 and I-4 have no evidence. Owner James Mardi, review 2026-12-15.

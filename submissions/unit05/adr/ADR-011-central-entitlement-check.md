@@ -2,7 +2,7 @@
 
 - Status: Accepted, not implemented
 - Date: 2026-12-01
-- Owner: Brago475
+- Owner: James Mardi
 - Review date: 2026-12-15
 - Threats: T-01, T-08, T-15
 - Invariant: I-1
@@ -29,4 +29,4 @@ Add one entitlement middleware in App Service that runs before every handler tha
 
 ## Residual risk
 
-RR-01: until every route is moved to the middleware, handler-level checks remain and any route missed in the migration stays open. Owner Brago475, review 2026-12-15.
+RR-01: until every route is moved to the middleware, handler-level checks remain and any route missed in the migration stays open. Owner James Mardi, review 2026-12-15.
