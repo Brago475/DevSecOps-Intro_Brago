@@ -1,0 +1,12 @@
+juice-shop commit: bbcf269 Sat Nov 28 22:27:39 2026 +0000
+== central check counts (server.ts)
+     18 security.appendUserId()
+     17 security.denyAll()
+      3 security.isAccounting()
+     24 security.isAuthorized()
+      1 security.updateAuthenticatedUsers()
+== definitions (lib/insecurity.ts)
+52:export const isAuthorized = () => expressJwt(({ secret: publicKey }) as any)
+53:export const denyAll = () => expressJwt({ secret: '' + Math.random() } as any)
+154:export const isAccounting = () => {
+175:export const appendUserId = () => {

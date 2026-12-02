@@ -1,0 +1,13 @@
+GET	/api/Products/1
+GET	/api/Quantitys/
+GET	/api/SecurityQuestions/
+GET	/rest/admin/application-configuration
+GET	/rest/basket/6
+GET	/rest/captcha/
+GET	/rest/products/search
+GET	/rest/user/whoami
+POST	/api/BasketItems/
+POST	/api/Feedbacks/
+POST	/api/SecurityAnswers/
+POST	/api/Users/
+POST	/rest/user/login

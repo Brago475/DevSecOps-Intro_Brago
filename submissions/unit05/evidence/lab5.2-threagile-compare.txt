@@ -1,0 +1,52 @@
+== Baseline: threagile-model.yaml
+23
+elevated	cross-site-scripting	juice-shop
+elevated	missing-authentication	juice-shop
+elevated	unencrypted-communication	reverse-proxy
+elevated	unencrypted-communication	user-browser
+low	missing-waf	juice-shop
+low	unnecessary-data-transfer	user-browser
+low	unnecessary-data-transfer	user-browser
+low	unnecessary-technical-asset	persistent-storage
+low	unnecessary-technical-asset	user-browser
+medium	container-baseimage-backdooring	juice-shop
+medium	cross-site-request-forgery	juice-shop
+medium	cross-site-request-forgery	juice-shop
+medium	missing-authentication-second-factor	juice-shop
+medium	missing-authentication-second-factor	juice-shop
+medium	missing-build-infrastructure	juice-shop
+medium	missing-hardening	juice-shop
+medium	missing-hardening	persistent-storage
+medium	missing-identity-store	reverse-proxy
+medium	missing-vault	juice-shop
+medium	server-side-request-forgery	juice-shop
+medium	server-side-request-forgery	reverse-proxy
+medium	unencrypted-asset	juice-shop
+medium	unencrypted-asset	persistent-storage
+
+== Secure: threagile-model-secure.yaml
+18
+elevated	cross-site-scripting	juice-shop
+low	missing-waf	juice-shop
+low	unnecessary-data-transfer	user-browser
+low	unnecessary-data-transfer	user-browser
+low	unnecessary-technical-asset	persistent-storage
+low	unnecessary-technical-asset	user-browser
+medium	container-baseimage-backdooring	juice-shop
+medium	cross-site-request-forgery	juice-shop
+medium	cross-site-request-forgery	juice-shop
+medium	missing-authentication-second-factor	juice-shop
+medium	missing-authentication-second-factor	juice-shop
+medium	missing-build-infrastructure	juice-shop
+medium	missing-hardening	juice-shop
+medium	missing-hardening	persistent-storage
+medium	missing-identity-store	reverse-proxy
+medium	missing-vault	juice-shop
+medium	server-side-request-forgery	juice-shop
+medium	server-side-request-forgery	reverse-proxy
+
+== Rules gone
+missing-authentication
+unencrypted-asset
+unencrypted-communication
+== Rules new
