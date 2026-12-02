@@ -111,7 +111,7 @@ Class 4 is not proof of entitlement. The basket route also has appendUserId and 
 
 ## Identity versus entitlement
 
-`isAuthorized()` only proves the caller holds a valid token, and `appendUserId()` only passes the caller's ID along, so neither one answers "may you touch this object". The basket test shows the gap: Alice's valid token returned Bob's basket 8 with a 200, so a central identity check without an ownership comparison is not access control (T-01, I-1 Violated).
+`isAuthorized()` only proves the caller holds a valid token, and `appendUserId()` only passes the caller's ID along, so neither one answers "may you touch this object". The basket test shows the gap: Alice's valid token returned Bob's basket 8 with a 200, so a central identity check without an ownership comparison is not access control (T-01, I-1 Open, violated).
 
 ## Recommendation: reduce the surface
 

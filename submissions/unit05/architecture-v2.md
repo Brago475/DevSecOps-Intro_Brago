@@ -50,7 +50,7 @@ A choke point is one place every request of a kind must pass, so one control cov
 
 | Choke point | What passes through | Control | Status |
 |-------------|---------------------|---------|--------|
-| Central auth middleware in App Service | Every F1 request | Identity check today; entitlement check planned (ADR-011) | Identity only. I-1 Violated |
+| Central auth middleware in App Service | Every F1 request | Identity check today; entitlement check planned (ADR-011) | Identity only. I-1 Open (violated) |
 | Pull request plus required check on main | Every change that reaches the pipeline (F2) | Ruleset protect-main (ADR-015) | Validated (I-3) |
 | Pipeline identity | Every image push and deploy (F3, F4) | OIDC bound to repo and branch, deploy by digest (ADR-014) | Untested (I-2, I-4) |
 | Container registry | Every image that runs | Only pipeline can push; app pulls by digest (ADR-014) | Untested (I-4) |
@@ -70,15 +70,30 @@ The v1 DFD showed all internet traffic as one flow, F1. The 5.3 work found 24 pu
 | /rest/track-order/:id, /api/Quantitys | T-15 |
 | /redirect | T-16 |
 
-## Differences from the earlier models (findings)
+## Changes from Units 2 to 4 and mismatches found
 
-| # | Earlier model | v2 | Finding |
-|---|---------------|----|---------|
-| 1 | Lab 2 Threagile model showed the app links as plain HTTP | Flows marked HTTPS and TLS | Removed in YAML only. No TLS test was run, so this is an evidence gap (`threat-register.md`) |
-| 2 | Lab 2 model had a "Direct to App" link that skips the reverse proxy | Only F1 reaches App Service | The bypass path must be closed in the network, not just removed from the diagram |
-| 3 | Earlier models had no pipeline, registry or Key Vault | TB-2, TB-3, TB-3a added with F2 to F5a | The supply chain is now in scope (T-02, T-03, T-04, T-07) |
-| 4 | Earlier models had no payment provider | EXT boundary with F6 and F6b | Payment trust is now in scope (T-11, T-12) |
-| 5 | All internet traffic was one flow with no detail | F1 carries 6 entry point threats from 5.3 | One arrow hid the /ftp, /metrics and admin exposure |
+Sources: Unit 2 `assurance/week02/dfd-v1.0.mmd` and `trust-boundaries.md`, Unit 2 Threagile model `labs/lab2/threagile-model.yaml`, Unit 3 `assurance/week03/srs-v1.0.md`, Unit 4 `assurance/week04/identity-matrix.md`.
+
+| # | Source | Earlier model said | v2 says | Resolution |
+|---|--------|--------------------|---------|------------|
+| M-1 | Unit 2 DFD, Unit 3 SRS | TB-1 to TB-4 meant browser and app server boundaries. REQ-007 to REQ-012 cite "TB-2 (Application server to browser)". | TB-2 is now the GitHub pipeline. | Resolved by the ID mapping table below. Unit 3 requirements keep their old IDs and are read through this table. |
+| M-2 | Unit 2 trust-boundaries.md, REQ-018 | Application server to Data store was a trust boundary (Unit 2 TB-3). | App Service and Azure SQL are both inside TB-4, so F5b crosses no boundary. | Resolved: F5b is still treated as a control point. T-09 requires a least privilege DB user, so REQ-018 (add-only logs) still has an enforcement point. |
+| M-3 | Unit 2 DFD | Separate Login service process and a Photo wall uploads store. | One App Service process. No uploads store. | Resolved by mapping: login is a route on F1 (/rest/user/login, `attack-surface.md` row 1). Uploads live on the App Service file system, which Juice Shop's own model shows as Local File System. File serving risk is T-13 (/ftp). |
+| M-4 | Unit 3 REQ-010, REQ-011 | Staff and fulfillment roles read customer orders. | No staff actor. All users arrive on F1. | Resolved: staff requests are F1 traffic, and order access is covered by I-1 (object ownership, ADR-011). Separate role actors are listed for v3. |
+| M-5 | Unit 4 ID-06, Unit 3 REQ-006 | Built-in admin account with no owner. | No admin actor. | Resolved: admin routes are T-10 and I-5 (ADR-018). The unowned account is assigned to James Mardi, review 2026-12-15. |
+| M-6 | Unit 4 BR-01 (ID-02) | Anyone who runs Docker can rebind the app from 127.0.0.1 to every address. | Runtime is App Service. Only the pipeline deploys. | Resolved: the only path to change what runs is the pipeline identity (I-2, ADR-014). |
+| M-7 | Unit 4 ID-03 | GITHUB_TOKEN in a scan workflow. No deploy identity. | Pipeline identity with OIDC to Azure. | Resolved: added as F3 with T-03 and T-07 (ADR-014). |
+| M-8 | Unit 3 REQ-003 | Orders must wait for the payment step. No payment provider in the Unit 2 DFD. | EXT boundary with F6 and F6b. | Resolved: added T-11, T-12 and I-7. |
+| M-9 | Unit 2 Threagile model | App links were plain HTTP, and a "Direct to App" link skipped the reverse proxy. | Flows marked HTTPS. Only F1 reaches App Service. | Resolved in the model. No TLS test was run, so this stays in the evidence gap table (`threat-register.md`). |
+
+### Boundary ID mapping
+
+| Unit 2 and 3 ID | Meaning | v2 equivalent |
+|-----------------|---------|---------------|
+| TB-1 | Browser to Application server | F1 inbound, TB-1 to TB-4 |
+| TB-2 | Application server to Browser | F1 response, TB-4 to TB-1 |
+| TB-3 | Application server to Data store | F5b, inside TB-4 (see M-2) |
+| TB-4 | Data store to Browser (photo wall) | F1 response from App Service (see M-3) |
 
 ## Comparison with Juice Shop's own threat model
 
@@ -92,4 +107,4 @@ Juice Shop ships a Threat Dragon v1 model. Source: `evidence/lab5.1-juice-shop-m
 | Threats | 0 | 17 |
 | Pipeline and deploy | Not modeled | Modeled (TB-2, TB-3a) |
 
-The Juice Shop model splits users by role, which this model does not. That split would make the admin and accounting threats (T-10, I-5) easier to see, so role-based actors are a candidate for v3. The Juice Shop model has no threats and no build or deploy path, so it cannot show supply chain risk.
+The Juice Shop model splits users by role, which this model does not (see M-4). The Juice Shop model has no threats and no build or deploy path, so it cannot show supply chain risk.
