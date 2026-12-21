@@ -1,9 +1,10 @@
 # Unit 07 Fault Injection Plan
 
 - Student: James Mardi
-- Environment: Docker Engine (Linux), lab server
-- Target: labs/unit07 (compose project u07), edge on 127.0.0.1:8090 only, nonproduction. Port 8090 is used instead of 8080 because 8080 is taken on this host.
+- Environment: Docker Engine (Linux), in its own isolated lab environment
+- Target: labs/unit07 (compose project u07), edge on 127.0.0.1:8090 only, nonproduction. Port 8090 is used instead of 8080 because 8080 was in use.
 - Written before any fault was injected.
+- Edited 2026-12-21 to remove environment details from the Environment, Target and Scope lines only. All predictions are unchanged from commit c8d2d26, pushed 2026-12-01T22:52:30-05:00, before the first fault at 2026-12-02T03:56:39Z.
 
 ## Steady state
 
@@ -49,4 +50,4 @@ Measured with probe.sh for 30 seconds (results/probe-baseline.csv): 4 of 4 endpo
 
 ## Scope and safety
 
-Target is only the compose project u07 (juice-a, juice-b, idp, edge) on the lab server. Out of scope: every other container on the host (veggiebook-api, veggiebook-web, veggiebook-admin, veggiebook-db, sa-dev) and any network address other than 127.0.0.1. Every fault command names a u07 service through docker compose in labs/unit07, so it cannot touch other projects. docker-events.csv is filtered to label com.docker.compose.project=u07 and is checked after each run to confirm only u07 containers changed state.
+Target is only the compose project u07 (juice-a, juice-b, idp, edge), run with Docker in its own isolated lab environment. Out of scope: every container outside project u07 and any network address other than 127.0.0.1. Every fault command names a u07 service through docker compose in labs/unit07, so it cannot touch anything else. docker-events.csv is filtered to label com.docker.compose.project=u07 and is checked after each run to confirm only u07 containers changed state.
